@@ -6,13 +6,17 @@
 
 **Loophole helps shops and finance teams find out how their refund, promotion or expense policy can be gamed, proves each trick in a simulator, and rewrites the wording until the trick stops working.**
 
+![The app during a run: the Patcher rewrites a clause, the Auditor checks it, and pink tape covers the sentence that had a hole](docs/demo.gif)
+
 [![Live demo](https://img.shields.io/badge/demo-loophole--policy.vercel.app-f6b8c6)](https://loophole-policy.vercel.app)
+[![Demo video](https://img.shields.io/badge/video-2%20min%2036%20s-c4122f?logo=youtube&logoColor=white)](https://youtu.be/9uTuXJQhVxM)
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Supabase](https://img.shields.io/badge/Supabase-Postgres-3fcf8e?logo=supabase&logoColor=white)](https://supabase.com)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1b2a80)](LICENSE)
 
 - **[Live demo](https://loophole-policy.vercel.app)**: runs in the browser, no account; paste your own policy or start from one of three samples
+- **[Demo video](https://youtu.be/9uTuXJQhVxM)** (2 min 36 s)
 - **[A finished run](https://loophole-policy.vercel.app/runs/e46b8028-7596-4004-938e-61fdbbdf20ad)**: what the agents found and changed, saved with every step
 - Built from scratch during the **Zyrelyx Global AI Hackathon** (Devpost, December 1 to 31, 2026), solo entry
 
