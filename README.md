@@ -87,15 +87,19 @@ Policy text is untrusted. It goes into prompts between markers with a random cod
 
 ## Results
 
-The test set is 12 synthetic policies with 21 planted loopholes, three of them tight policies with nothing to find. They were written separately from the 12 development policies and were not used for tuning. All model calls used `muse-ember-1.1`.
+The test set is 12 synthetic policies with 21 planted loopholes; three of them are tight policies with nothing to find. They were written separately from the 12 development policies. All model calls used `muse-ember-1.1`. We ran the set three times, and each cell shows the three runs in order, out of 21 for found and closed.
 
-| | Found | False alarms | Closed, first run | Closed, second run |
-| --- | --- | --- | --- | --- |
-| One prompt to the same model | 18 of 21 | 3 | does not fix | does not fix |
-| Fuzzer alone, given correct rules | 21 of 21 | 2 | does not fix | does not fix |
-| Loophole, from the policy text | 21 of 21 | 2 | 17 of 21 | 21 of 21 |
+| | Found | False alarms | Closed |
+| --- | --- | --- | --- |
+| One prompt to the same model | 18, 18, 16 | 3, 3, 3 | does not fix |
+| Fuzzer alone, given correct rules | 21, 21, 21 | 2, 2, 0 | does not fix |
+| Loophole, from the policy text | 21, 21, 21 | 2, 2, 2 | 17, 21, 21 |
 
-The first run closed only 17. We fixed the causes using the development policies, then ran the test set again. Because the first run told us that closing was the weak part, treat 17 as the fairer number and 21 as the current state. Both files are in the repository: [first run](eval/results.first-run.json), [second run](eval/results.json). Both false alarms are on one tight policy.
+**The first run is the fairest one for closing.** It closed only 17. We fixed the causes using the development policies and ran again. The two false alarms are both on one policy that accepts no returns. After the second run a code review found a simulator bug that still allowed a return on the same day, and the third run is after that fix. By then we had seen the test set, so the later numbers show the current state and are not a blind test.
+
+The two alarms stayed in the third run because the Compiler had left "no returns" out instead of recording zero days. That is fixed too. We checked it on three new no-return policies, which gave no alarms, and did not run the test set a fourth time.
+
+All three files are in the repository: [first](eval/results.first-run.json), [second](eval/results.second-run.json), [third](eval/results.json). The demo video shows the first two runs.
 
 The Fuzzer row starts from rules written by hand, so it shows that the search itself misses nothing on this set. The models are what make it work from ordinary text, and they write the fixes.
 
@@ -104,7 +108,7 @@ npm run eval                          # test set, needs a model key
 EVAL_SET=development npm run eval     # development set
 ```
 
-`npm test` runs 343 tests without a network connection. They cover the simulator, each loss rule, the honest customers, the auditor, provider failures, prompt fencing, rate limits, storage and the interface state. All pass.
+`npm test` runs 345 tests without a network connection. They cover the simulator, each loss rule, the honest customers, the auditor, provider failures, prompt fencing, rate limits, storage and the interface state. All pass.
 
 ## Run it locally
 

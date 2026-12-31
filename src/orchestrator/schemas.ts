@@ -44,7 +44,7 @@ const bool = (hint: string): ValueSpec => ({ type: "bool", hint });
 const oneOf = (values: readonly string[], hint: string): ValueSpec => ({ type: "enum", values, hint });
 
 export const STORE_PARAM_SPECS: Readonly<Record<StoreParamName, ValueSpec>> = {
-  returnWindowDays: days("How long after purchase a return is accepted"),
+  returnWindowDays: days("How long after purchase a return is accepted; 0 only when the policy accepts no returns on any item, such as all sales final"),
   returnRequiresUnused: bool("true if returned items must be unused, unworn or unopened"),
   restockingFeePct: pct("Fee kept back from a refund"),
   refundMethod: oneOf(["original", "store_credit", "customer_choice"], "How refunds are paid"),

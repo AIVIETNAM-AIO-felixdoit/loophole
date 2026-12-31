@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Exploit, ParamName, ParamValue, PolicyModel } from "@/engine/types";
+import type { Exploit, ParamName, ParamValue, PolicyModel, StoreParams } from "@/engine/types";
 import { checkCompilerOutput } from "@/orchestrator/agents/compiler";
 import { compileWithKeywords } from "@/orchestrator/fallback-compiler";
 import { allowedPatchParams, templatePatch } from "@/orchestrator/fallback-patcher";
@@ -233,5 +233,17 @@ describe("templatePatch", () => {
       foundBy: "fuzzer",
     };
     expect(allowedPatchParams(exploit)).toEqual(["returnRequiresUnused", "returnWindowDays"]);
+  });
+});
+
+describe("a shop that takes no returns", () => {
+  const days = (text: string) => (compileWithKeywords("store", text).model.params as StoreParams).returnWindowDays;
+  it("reads zero days with its quote", () => {
+    expect(days("All sales are final. Members get 10% off.")).toEqual({ value: 0, quote: "All sales are final." });
+    expect(days("We do not accept returns.").value).toBe(0);
+  });
+  it("does not read a condition as a full refusal", () => {
+    expect(days("We do not accept returns without a receipt.").value).toBeNull();
+    expect(days("You can return items within 30 days. We do not accept returns after 30 days.").value).toBe(30);
   });
 });

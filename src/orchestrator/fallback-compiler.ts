@@ -99,6 +99,12 @@ const PER_DIEM = /(per diem|daily (allowance|rate|meal allowance))/i;
 const STORE_RULES: Rule[] = [
   { param: "returnWindowDays", when: RETURN, unless: /(allow|appear|statement|warranty|refer|difference|sale)/i, read: parseDays },
   {
+    param: "returnWindowDays",
+    when: /(all sales (are )?final|\bno returns\b|(do not|don't|cannot|never) (accept|take|offer) (any )?returns)/i,
+    unless: /\b(after|without|unless|except|if|on|for|of|from)\b/i,
+    read: () => 0,
+  },
+  {
     param: "returnRequiresUnused",
     when: /./,
     read: firstOf(
