@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --color-desk: #c9d5dc;
+  --color-sheet: #ffffff;
+  --color-canary: #ffe680;
+  --color-pink: #f6b8c6;
+  --color-ink: #1b2a80;
+  /* Only for placeholder text on white. 7:1 against the sheet. */
+  --color-ink-soft: #46528f;
+  /* Only for money being lost. */
+  --color-stamp: #c2182b;
+}
+
+@theme inline {
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-desk);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
+  /* Clip rather than hide, so sticky positioning keeps working. */
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-canary);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+textarea:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline-offset: 0;
+}
+
+/* Archivo's width axis: condensed for receipt lines, expanded for the counter. */
+@utility stretch-condensed {
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+}
+
+@utility stretch-expanded {
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+}
+
+/* Torn till-receipt edge below a slip. Drawn on a pseudo-element so the slip's own focus outline is not clipped. */
+@utility receipt-edge {
+  position: relative;
+  margin-bottom: 8px;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: inherit;
+    -webkit-mask: conic-gradient(from 135deg at top, #000 90deg, #0000 0) top / 16px 100%;
+    mask: conic-gradient(from 135deg at top, #000 90deg, #0000 0) top / 16px 100%;
+  }
+}
+
+/* Initials box on the routing slip while a stop is working: a slow, quiet pulse instead of a spinner. */
+@utility working-box {
+  animation: working-box 1.6s ease-in-out infinite;
+}
+
+@keyframes working-box {
+  0%,
+  100% {
+    background-color: var(--color-canary);
+  }
+  50% {
+    background-color: var(--color-sheet);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .working-box {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

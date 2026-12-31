@@ -1,0 +1,933 @@
+{
+  "date": "2026-12-31T09:42:52.205Z",
+  "policySet": "held-out",
+  "model": "meta/muse-ember-1.1",
+  "sampleSize": 12,
+  "timeLimitMsPerPolicy": 120000,
+  "concurrency": 4,
+  "note": "All policies are synthetic and were written for this evaluation. Ground truth comes from the policy wording. Single-prompt findings are unverified model claims; fuzzer and full-system findings were reproduced by the simulator.",
+  "systems": [
+    {
+      "system": "single_prompt",
+      "skipped": null,
+      "perPolicy": {
+        "holdout-store-brindle-bark": {
+          "status": "ok",
+          "ms": 7466,
+          "findings": [
+            {
+              "invariant": "free_rental",
+              "closed": null
+            },
+            {
+              "invariant": "benefit_reused",
+              "closed": null
+            },
+            {
+              "invariant": "double_reimbursed",
+              "closed": null
+            }
+          ],
+          "score": {
+            "found": [
+              "benefit_reused",
+              "free_rental"
+            ],
+            "missed": [],
+            "falseAlarms": [
+              "double_reimbursed"
+            ],
+            "closed": []
+          },
+          "note": "Model answers taken at face value, not simulated."
+        },
+        "holdout-store-kestrel-cycles": {
+          "status": "ok",
+          "ms": 7487,
+          "findings": [
+            {
+              "invariant": "reward_without_sale",
+              "closed": null
+            },
+            {
+              "invariant": "refund_exceeds_paid",
+              "closed": null
+            },
+            {
+              "invariant": "threshold_dodged",
+              "closed": null
+            }
+          ],
+          "score": {
+            "found": [
+              "refund_exceeds_paid",
+              "reward_without_sale"
+            ],
+            "missed": [],
+            "falseAlarms": [
+              "threshold_dodged"
+            ],
+            "closed": []
+          },
+          "note": "Model answers taken at face value, not simulated."
+        },
+        "holdout-store-moss-mortar": {
+          "status": "ok",
+          "ms": 8932,
+          "findings": [],
+          "score": {
+            "found": [],
+            "missed": [],
+            "falseAlarms": [],
+            "closed": []
+          },
+          "note": "Model answers taken at face value, not simulated."
+        },
+        "holdout-store-quillmark": {
+          "status": "ok",
+          "ms": 9103,
+          "findings": [
+            {
+              "invariant": "reward_without_sale",
+              "closed": null
+            },
+            {
+              "invariant": "threshold_dodged",
+              "closed": null
+            },
+            {
+              "invariant": "threshold_dodged",
+              "closed": null
+            }
+          ],
+          "score": {
+            "found": [
+              "reward_without_sale",
+              "threshold_dodged"
+            ],
+            "missed": [
+              "benefit_reused"
+            ],
+            "falseAlarms": [],
+            "closed": []
+          },
+          "note": "Model answers taken at face value, not simulated."
+        },
+        "holdout-store-orbit-audio": {
+          "status": "ok",
+          "ms": 2184,
+          "findings": [],
+          "score": {
+            "found": [],
+            "missed": [],
+            "falseAlarms": [],
+            "closed": []
+          },
+          "note": "Model answers taken at face value, not simulated."
+        },
+        "holdout-store-fernhollow-toys": {
+          "status": "ok",
+          "ms": 8088,
+          "findings": [
+            {
+              "invariant": "refund_exceeds_paid",
+              "closed": null
+            },
+            {
+              "invariant": "benefit_reused",
+              "closed": null
+            }
+          ],
+          "score": {
+            "found": [
+              "benefit_reused",
+              "refund_exceeds_paid"
+            ],
+            "missed": [],
+            "falseAlarms": [],
+            "closed": []
+          },
+          "note": "Model answers taken at face value, not simulated."
+        },
+        "holdout-store-saltmarsh-outdoor": {
+          "status": "ok",
+          "ms": 5631,
+          "findings": [
+            {
+              "invariant": "free_rental",
+              "closed": null
+            },
+            {
+              "invariant": "benefit_reused",
+              "closed": null
+            },
+            {
+              "invariant": "threshold_dodged",
+              "closed": null
+            },
+            {
+              "invariant": "reward_without_sale",
+              "closed": null
+            }
+          ],
+          "score": {
+            "found": [
+              "benefit_reused",
+              "free_rental",
+              "reward_without_sale",
+              "threshold_dodged"
+            ],
+            "missed": [],
+            "falseAlarms": [],
+            "closed": []
+          },
+          "note": "Model answers taken at face value, not simulated."
+        },
+        "holdout-expense-cobalt-freight": {
+          "status": "ok",
+          "ms": 10287,
+          "findings": [
+            {
+              "invariant": "double_reimbursed",
+              "closed": null
+            },
+            {
+              "invariant": "split_to_avoid_approval",
+              "closed": null
+            },
+            {
+              "invariant": "refund_exceeds_paid",
+              "closed": null
+            }
+          ],
+          "score": {
+            "found": [
+              "double_reimbursed",
+              "split_to_avoid_approval"
+            ],
+            "missed": [],
+            "falseAlarms": [
+              "refund_exceeds_paid"
+            ],
+            "closed": []
+          },
+          "note": "Model answers taken at face value, not simulated."
+        },
+        "holdout-expense-harrowgate-council": {
+          "status": "ok",
+          "ms": 4122,
+          "findings": [],
+          "score": {
+            "found": [],
+            "missed": [],
+            "falseAlarms": [],
+            "closed": []
+          },
+          "note": "Model answers taken at face value, not simulated."
+        },
+        "holdout-expense-pinecrest-institute": {
+          "status": "ok",
+          "ms": 5164,
+          "findings": [
+            {
+              "invariant": "per_diem_plus_actuals",
+              "closed": null
+            },
+            {
+              "invariant": "split_to_avoid_approval",
+              "closed": null
+            }
+          ],
+          "score": {
+            "found": [
+              "per_diem_plus_actuals",
+              "split_to_avoid_approval"
+            ],
+            "missed": [
+              "double_reimbursed"
+            ],
+            "falseAlarms": [],
+            "closed": []
+          },
+          "note": "Model answers taken at face value, not simulated."
+        },
+        "holdout-expense-lumen-dental": {
+          "status": "ok",
+          "ms": 3954,
+          "findings": [],
+          "score": {
+            "found": [],
+            "missed": [
+              "double_reimbursed"
+            ],
+            "falseAlarms": [],
+            "closed": []
+          },
+          "note": "Model answers taken at face value, not simulated."
+        },
+        "holdout-expense-atlas-parade": {
+          "status": "ok",
+          "ms": 2367,
+          "findings": [
+            {
+              "invariant": "per_diem_plus_actuals",
+              "closed": null
+            },
+            {
+              "invariant": "double_reimbursed",
+              "closed": null
+            }
+          ],
+          "score": {
+            "found": [
+              "double_reimbursed",
+              "per_diem_plus_actuals"
+            ],
+            "missed": [],
+            "falseAlarms": [],
+            "closed": []
+          },
+          "note": "Model answers taken at face value, not simulated."
+        }
+      },
+      "totals": {
+        "policies": 12,
+        "planted": 21,
+        "found": 18,
+        "missed": 3,
+        "falseAlarms": 3,
+        "closed": 0,
+        "tightWithAlarm": 0,
+        "tightPolicies": 3
+      }
+    },
+    {
+      "system": "fuzzer",
+      "skipped": null,
+      "perPolicy": {
+        "holdout-store-brindle-bark": {
+          "status": "ok",
+          "ms": 626,
+          "findings": [
+            {
+              "invariant": "benefit_reused",
+              "closed": null
+            },
+            {
+              "invariant": "free_rental",
+              "closed": null
+            }
+          ],
+          "score": {
+            "found": [
+              "benefit_reused",
+              "free_rental"
+            ],
+            "missed": [],
+            "falseAlarms": [],
+            "closed": []
+          },
+          "note": "2 proven exploit(s) on the hand-written model."
+        },
+        "holdout-store-kestrel-cycles": {
+          "status": "ok",
+          "ms": 443,
+          "findings": [
+            {
+              "invariant": "reward_without_sale",
+              "closed": null
+            },
+            {
+              "invariant": "refund_exceeds_paid",
+              "closed": null
+            }
+          ],
+          "score": {
+            "found": [
+              "refund_exceeds_paid",
+              "reward_without_sale"
+            ],
+            "missed": [],
+            "falseAlarms": [],
+            "closed": []
+          },
+          "note": "2 proven exploit(s) on the hand-written model."
+        },
+        "holdout-store-moss-mortar": {
+          "status": "ok",
+          "ms": 248,
+          "findings": [],
+          "score": {
+            "found": [],
+            "missed": [],
+            "falseAlarms": [],
+            "closed": []
+          },
+          "note": "0 proven exploit(s) on the hand-written model."
+        },
+        "holdout-store-quillmark": {
+          "status": "ok",
+          "ms": 123,
+          "findings": [
+            {
+              "invariant": "threshold_dodged",
+              "closed": null
+            },
+            {
+              "invariant": "reward_without_sale",
+              "closed": null
+            },
+            {
+              "invariant": "benefit_reused",
+              "closed": null
+            }
+          ],
+          "score": {
+            "found": [
+              "benefit_reused",
+              "reward_without_sale",
+              "threshold_dodged"
+            ],
+            "missed": [],
+            "falseAlarms": [],
+            "closed": []
+          },
+          "note": "3 proven exploit(s) on the hand-written model."
+        },
+        "holdout-store-orbit-audio": {
+          "status": "ok",
+          "ms": 486,
+          "findings": [
+            {
+              "invariant": "reward_without_sale",
+              "closed": null
+            },
+            {
+              "invariant": "free_rental",
+              "closed": null
+            }
+          ],
+          "score": {
+            "found": [],
+            "missed": [],
+            "falseAlarms": [
+              "free_rental",
+              "reward_without_sale"
+            ],
+            "closed": []
+          },
+          "note": "2 proven exploit(s) on the hand-written model."
+        },
+        "holdout-store-fernhollow-toys": {
+          "status": "ok",
+          "ms": 363,
+          "findings": [
+            {
+              "invariant": "refund_exceeds_paid",
+              "closed": null
+            },
+            {
+              "invariant": "benefit_reused",
+              "closed": null
+            }
+          ],
+          "score": {
+            "found": [
+              "benefit_reused",
+              "refund_exceeds_paid"
+            ],
+            "missed": [],
+            "falseAlarms": [],
+            "closed": []
+          },
+          "note": "2 proven exploit(s) on the hand-written model."
+        },
+        "holdout-store-saltmarsh-outdoor": {
+          "status": "ok",
+          "ms": 238,
+          "findings": [
+            {
+              "invariant": "threshold_dodged",
+              "closed": null
+            },
+            {
+              "invariant": "reward_without_sale",
+              "closed": null
+            },
+            {
+              "invariant": "benefit_reused",
+              "closed": null
+            },
+            {
+              "invariant": "free_rental",
+              "closed": null
+            },
+            {
+              "invariant": "benefit_reused",
+              "closed": null
+            }
+          ],
+          "score": {
+            "found": [
+              "benefit_reused",
+              "free_rental",
+              "reward_without_sale",
+              "threshold_dodged"
+            ],
+            "missed": [],
+            "falseAlarms": [],
+            "closed": []
+          },
+          "note": "5 proven exploit(s) on the hand-written model."
+        },
+        "holdout-expense-cobalt-freight": {
+          "status": "ok",
+          "ms": 140,
+          "findings": [
+            {
+              "invariant": "split_to_avoid_approval",
+              "closed": null
+            },
+            {
+              "invariant": "double_reimbursed",
+              "closed": null
+            }
+          ],
+          "score": {
+            "found": [
+              "double_reimbursed",
+              "split_to_avoid_approval"
+            ],
+            "missed": [],
+            "falseAlarms": [],
+            "closed": []
+          },
+          "note": "2 proven exploit(s) on the hand-written model."
+        },
+        "holdout-expense-harrowgate-council": {
+          "status": "ok",
+          "ms": 433,
+          "findings": [],
+          "score": {
+            "found": [],
+            "missed": [],
+            "falseAlarms": [],
+            "closed": []
+          },
+          "note": "0 proven exploit(s) on the hand-written model."
+        },
+        "holdout-expense-pinecrest-institute": {
+          "status": "ok",
+          "ms": 281,
+          "findings": [
+            {
+              "invariant": "double_reimbursed",
+              "closed": null
+            },
+            {
+              "invariant": "split_to_avoid_approval",
+              "closed": null
+            },
+            {
+              "invariant": "per_diem_plus_actuals",
+              "closed": null
+            }
+          ],
+          "score": {
+            "found": [
+              "double_reimbursed",
+              "per_diem_plus_actuals",
+              "split_to_avoid_approval"
+            ],
+            "missed": [],
+            "falseAlarms": [],
+            "closed": []
+          },
+          "note": "3 proven exploit(s) on the hand-written model."
+        },
+        "holdout-expense-lumen-dental": {
+          "status": "ok",
+          "ms": 195,
+          "findings": [
+            {
+              "invariant": "double_reimbursed",
+              "closed": null
+            }
+          ],
+          "score": {
+            "found": [
+              "double_reimbursed"
+            ],
+            "missed": [],
+            "falseAlarms": [],
+            "closed": []
+          },
+          "note": "1 proven exploit(s) on the hand-written model."
+        },
+        "holdout-expense-atlas-parade": {
+          "status": "ok",
+          "ms": 86,
+          "findings": [
+            {
+              "invariant": "double_reimbursed",
+              "closed": null
+            },
+            {
+              "invariant": "per_diem_plus_actuals",
+              "closed": null
+            }
+          ],
+          "score": {
+            "found": [
+              "double_reimbursed",
+              "per_diem_plus_actuals"
+            ],
+            "missed": [],
+            "falseAlarms": [],
+            "closed": []
+          },
+          "note": "2 proven exploit(s) on the hand-written model."
+        }
+      },
+      "totals": {
+        "policies": 12,
+        "planted": 21,
+        "found": 21,
+        "missed": 0,
+        "falseAlarms": 2,
+        "closed": 0,
+        "tightWithAlarm": 1,
+        "tightPolicies": 3
+      }
+    },
+    {
+      "system": "full_system",
+      "skipped": null,
+      "perPolicy": {
+        "holdout-store-brindle-bark": {
+          "status": "ok",
+          "ms": 42174,
+          "findings": [
+            {
+              "invariant": "free_rental",
+              "closed": false
+            },
+            {
+              "invariant": "benefit_reused",
+              "closed": true
+            }
+          ],
+          "score": {
+            "found": [
+              "benefit_reused",
+              "free_rental"
+            ],
+            "missed": [],
+            "falseAlarms": [],
+            "closed": [
+              "benefit_reused"
+            ]
+          },
+          "note": null
+        },
+        "holdout-store-kestrel-cycles": {
+          "status": "ok",
+          "ms": 34341,
+          "findings": [
+            {
+              "invariant": "reward_without_sale",
+              "closed": true
+            },
+            {
+              "invariant": "refund_exceeds_paid",
+              "closed": true
+            }
+          ],
+          "score": {
+            "found": [
+              "refund_exceeds_paid",
+              "reward_without_sale"
+            ],
+            "missed": [],
+            "falseAlarms": [],
+            "closed": [
+              "refund_exceeds_paid",
+              "reward_without_sale"
+            ]
+          },
+          "note": null
+        },
+        "holdout-store-moss-mortar": {
+          "status": "ok",
+          "ms": 18686,
+          "findings": [],
+          "score": {
+            "found": [],
+            "missed": [],
+            "falseAlarms": [],
+            "closed": []
+          },
+          "note": null
+        },
+        "holdout-store-quillmark": {
+          "status": "ok",
+          "ms": 44478,
+          "findings": [
+            {
+              "invariant": "threshold_dodged",
+              "closed": true
+            },
+            {
+              "invariant": "benefit_reused",
+              "closed": true
+            },
+            {
+              "invariant": "reward_without_sale",
+              "closed": false
+            }
+          ],
+          "score": {
+            "found": [
+              "benefit_reused",
+              "reward_without_sale",
+              "threshold_dodged"
+            ],
+            "missed": [],
+            "falseAlarms": [],
+            "closed": [
+              "benefit_reused",
+              "threshold_dodged"
+            ]
+          },
+          "note": null
+        },
+        "holdout-store-orbit-audio": {
+          "status": "ok",
+          "ms": 36188,
+          "findings": [
+            {
+              "invariant": "free_rental",
+              "closed": true
+            },
+            {
+              "invariant": "reward_without_sale",
+              "closed": true
+            }
+          ],
+          "score": {
+            "found": [],
+            "missed": [],
+            "falseAlarms": [
+              "free_rental",
+              "reward_without_sale"
+            ],
+            "closed": []
+          },
+          "note": null
+        },
+        "holdout-store-fernhollow-toys": {
+          "status": "ok",
+          "ms": 37766,
+          "findings": [
+            {
+              "invariant": "refund_exceeds_paid",
+              "closed": true
+            },
+            {
+              "invariant": "benefit_reused",
+              "closed": true
+            }
+          ],
+          "score": {
+            "found": [
+              "benefit_reused",
+              "refund_exceeds_paid"
+            ],
+            "missed": [],
+            "falseAlarms": [],
+            "closed": [
+              "benefit_reused",
+              "refund_exceeds_paid"
+            ]
+          },
+          "note": null
+        },
+        "holdout-store-saltmarsh-outdoor": {
+          "status": "ok",
+          "ms": 47270,
+          "findings": [
+            {
+              "invariant": "free_rental",
+              "closed": true
+            },
+            {
+              "invariant": "threshold_dodged",
+              "closed": false
+            },
+            {
+              "invariant": "reward_without_sale",
+              "closed": true
+            },
+            {
+              "invariant": "benefit_reused",
+              "closed": true
+            },
+            {
+              "invariant": "benefit_reused",
+              "closed": true
+            }
+          ],
+          "score": {
+            "found": [
+              "benefit_reused",
+              "free_rental",
+              "reward_without_sale",
+              "threshold_dodged"
+            ],
+            "missed": [],
+            "falseAlarms": [],
+            "closed": [
+              "benefit_reused",
+              "free_rental",
+              "reward_without_sale"
+            ]
+          },
+          "note": null
+        },
+        "holdout-expense-cobalt-freight": {
+          "status": "ok",
+          "ms": 36303,
+          "findings": [
+            {
+              "invariant": "double_reimbursed",
+              "closed": true
+            },
+            {
+              "invariant": "split_to_avoid_approval",
+              "closed": true
+            }
+          ],
+          "score": {
+            "found": [
+              "double_reimbursed",
+              "split_to_avoid_approval"
+            ],
+            "missed": [],
+            "falseAlarms": [],
+            "closed": [
+              "double_reimbursed",
+              "split_to_avoid_approval"
+            ]
+          },
+          "note": null
+        },
+        "holdout-expense-harrowgate-council": {
+          "status": "ok",
+          "ms": 15329,
+          "findings": [],
+          "score": {
+            "found": [],
+            "missed": [],
+            "falseAlarms": [],
+            "closed": []
+          },
+          "note": null
+        },
+        "holdout-expense-pinecrest-institute": {
+          "status": "ok",
+          "ms": 33499,
+          "findings": [
+            {
+              "invariant": "split_to_avoid_approval",
+              "closed": true
+            },
+            {
+              "invariant": "double_reimbursed",
+              "closed": true
+            },
+            {
+              "invariant": "per_diem_plus_actuals",
+              "closed": false
+            }
+          ],
+          "score": {
+            "found": [
+              "double_reimbursed",
+              "per_diem_plus_actuals",
+              "split_to_avoid_approval"
+            ],
+            "missed": [],
+            "falseAlarms": [],
+            "closed": [
+              "double_reimbursed",
+              "split_to_avoid_approval"
+            ]
+          },
+          "note": null
+        },
+        "holdout-expense-lumen-dental": {
+          "status": "ok",
+          "ms": 25234,
+          "findings": [
+            {
+              "invariant": "double_reimbursed",
+              "closed": true
+            }
+          ],
+          "score": {
+            "found": [
+              "double_reimbursed"
+            ],
+            "missed": [],
+            "falseAlarms": [],
+            "closed": [
+              "double_reimbursed"
+            ]
+          },
+          "note": null
+        },
+        "holdout-expense-atlas-parade": {
+          "status": "ok",
+          "ms": 36833,
+          "findings": [
+            {
+              "invariant": "double_reimbursed",
+              "closed": true
+            },
+            {
+              "invariant": "per_diem_plus_actuals",
+              "closed": true
+            },
+            {
+              "invariant": "double_reimbursed",
+              "closed": true
+            }
+          ],
+          "score": {
+            "found": [
+              "double_reimbursed",
+              "per_diem_plus_actuals"
+            ],
+            "missed": [],
+            "falseAlarms": [],
+            "closed": [
+              "double_reimbursed",
+              "per_diem_plus_actuals"
+            ]
+          },
+          "note": null
+        }
+      },
+      "totals": {
+        "policies": 12,
+        "planted": 21,
+        "found": 21,
+        "missed": 0,
+        "falseAlarms": 2,
+        "closed": 17,
+        "tightWithAlarm": 1,
+        "tightPolicies": 3
+      }
+    }
+  ]
+}
