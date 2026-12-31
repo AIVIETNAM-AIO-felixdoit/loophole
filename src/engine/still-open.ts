@@ -6,6 +6,16 @@ import type { Action, Exploit, Plan, PolicyModel, Violation } from "@/engine/typ
 
 const REGRESSION_NODES = 3000;
 
+/** One audit asks twice about the same policy object, and models are never mutated, so the search is kept. */
+const searches = new WeakMap<PolicyModel, Exploit[]>();
+function searchAgain(policy: PolicyModel): Exploit[] {
+  const kept = searches.get(policy);
+  if (kept) return kept;
+  const found = fuzz(policy, { maxNodes: REGRESSION_NODES });
+  searches.set(policy, found);
+  return found;
+}
+
 /** The same trick with the details a customer could easily change: hand the gift back, get approval, attach a receipt. */
 export function planVariants(plan: Plan): Plan[] {
   const actions: Action[] = isRecord(plan) && Array.isArray(plan.actions) ? plan.actions : [];
@@ -31,7 +41,7 @@ export interface OpenHole { exploit: Exploit; plan: Plan; violation: Violation }
  */
 export function stillOpen(policy: PolicyModel, exploits: readonly Exploit[]): OpenHole[] {
   if (exploits.length === 0) return [];
-  const searched = new Map(fuzz(policy, { maxNodes: REGRESSION_NODES }).map((e) => [e.id, e]));
+  const searched = new Map(searchAgain(policy).map((e) => [e.id, e]));
   const open: OpenHole[] = [];
   for (const exploit of exploits) {
     const replayed = simulate(policy, exploit.plan).violations.find((v) => v.invariant === exploit.violation.invariant);
@@ -50,4 +60,14 @@ export function stillOpen(policy: PolicyModel, exploits: readonly Exploit[]): Op
     if (again) open.push({ exploit, plan: again.plan, violation: again.violation });
   }
   return open;
+}
+
+/**
+ * Holes that exist on `after` but not on `before`. The fuzzer searches `after`, and a find counts as new
+ * only when the same plan does not already cause the same kind of loss on `before`.
+ */
+export function newHoles(before: PolicyModel, after: PolicyModel): Exploit[] {
+  return searchAgain(after).filter(
+    (found) => !simulate(before, found.plan).violations.some((v) => v.invariant === found.violation.invariant),
+  );
 }

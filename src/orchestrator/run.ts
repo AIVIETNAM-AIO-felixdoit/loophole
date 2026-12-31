@@ -3,7 +3,7 @@ import type { AgentName, AuditFailure, AuditResult, Exploit, Patch, Plan, Policy
 import { ATTACKERS, MAX_REJECTED_IDEAS, proposePlans, provePlans, type RejectedIdea } from "@/orchestrator/agents/attackers";
 import { compileWithModel } from "@/orchestrator/agents/compiler";
 import { proposePatch, readBack, verifyPatch, workingTemplate } from "@/orchestrator/agents/patcher";
-import type { Phase, RunEvent, RunEventBody } from "@/orchestrator/events";
+import { NO_RULES_MESSAGE, type Phase, type RunEvent, type RunEventBody } from "@/orchestrator/events";
 import { compileWithKeywords } from "@/orchestrator/fallback-compiler";
 import { templatePatch } from "@/orchestrator/fallback-patcher";
 import { isTerminal, PhaseMachine } from "@/orchestrator/machine";
@@ -181,6 +181,12 @@ export async function* runPipeline(input: RunInput): AsyncGenerator<RunEvent, vo
     const setParams = paramNamesFor(kind).filter((n) => (getParam(policy, n)?.value ?? null) !== null).length;
     yield ev({ type: "agent_finished", agent: "compiler", round, ms: now() - compileStart, proposed: setParams, proven: 0, note: compileNote });
     yield ev({ type: "policy_compiled", model: policy, droppedQuotes: compiled.droppedQuotes });
+    if (setParams === 0) {
+      // Silence everywhere would make every trick "work", so text without readable rules is refused, not attacked.
+      yield goto("failed");
+      yield ev({ type: "run_failed", message: NO_RULES_MESSAGE });
+      return;
+    }
 
     const exploits: Exploit[] = [];
     const known = new Set<string>();
@@ -195,6 +201,8 @@ export async function* runPipeline(input: RunInput): AsyncGenerator<RunEvent, vo
       try {
         const patch = await callModel((c, s) => proposePatch(c, { exploit, policy: against, policyText: againstText, lastFailures }, s));
         const reading = patch ? await callModel((c, s) => readBack(c, kind, patch.newClause, s)) : null;
+        // The breaker can open between the two calls. Wording nobody has read back is not used.
+        if (patch && !reading) return { patch: null, note: "The new wording could not be read back; used a template.", ms: now() - started };
         return { patch, reading, note: null, ms: now() - started };
       } catch (err) {
         if (callSignal.aborted) return { patch: null, note: "Stopped at the time limit.", ms: now() - started };

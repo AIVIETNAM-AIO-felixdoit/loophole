@@ -36,11 +36,11 @@ Paste a policy, or pick a sample, and press **Find the loopholes**. A run takes 
 2. Attackers propose ways to game those rules, side by side: the Collector opens extra accounts, the Returner plays with refund timing, the Stacker combines offers, and for expense policies the Clerk files claims. The Fuzzer searches action sequences without a model.
 3. The Simulator plays each idea step by step and counts the money. An idea with no loss is turned down.
 4. The Patcher rewrites the clause at fault. A separate model call then reads only the new clause and must arrive at the same rule.
-5. The Auditor replays the trick and its variants on the new rules, searches again for new holes, and checks nine honest customers or employees who must end up exactly where they were.
+5. The Auditor replays the trick and its variants on the new rules, searches the fixed rules for tricks that did not work before, and checks nine honest customers or employees who must end up no worse off and no better off than they should.
 6. The attackers go again on the fixed policy, for up to three rounds.
 7. Copy the fixed policy, share the saved run, or download the tricks as a test file for the next time the policy changes.
 
-The yearly loss on screen is the loss per attempt times a number of attempts you type in. It is an assumption, and the page labels it as one.
+The yearly loss on screen is the loss per attempt times a number of attempts you type in. Treat it as an illustration: the attempts are your assumption, and the loss per attempt depends on the prices in the trick the agents chose, so it changes between runs of the same policy.
 
 ## How it works
 
@@ -72,9 +72,9 @@ The simulator knows eight kinds of loss, for example a refund larger than what w
 
 ### When something goes wrong
 
-A model call has 25 seconds and two retries. After three failures in a row the breaker opens, and the run continues without a model: a keyword reader compiles the policy, the Fuzzer attacks, and tested templates supply the wording. The page says when this happens. A whole run stops after 240 seconds and reports what it has, with unfinished holes listed as open.
+Each model request has 25 seconds and two retries, and an answer that fails validation is asked for once more. After three failures in a row the breaker opens, and the run continues without a model: a keyword reader compiles the policy, the Fuzzer attacks, and tested templates supply the wording. The page says when this happens. Text with no readable rules is refused instead of attacked. A whole run stops after 240 seconds and reports what it has, with unfinished holes listed as open.
 
-Policy text is untrusted. It goes into prompts between markers with a random code that the text cannot contain, and model output can only change the few rules allowed for that loophole. The API allows 10 runs an hour per address and 120 model runs an hour in total, then continues without a model. Tables have row level security with no public policies, and the keys stay on the server.
+Policy text is untrusted. It goes into prompts between markers with a random code that the text cannot contain, and model output can only change the few rules allowed for that loophole. The API allows 10 runs an hour per address, counted on each server instance, and stops using the model after about 120 runs an hour across all instances. Tables have row level security with no public policies, and the keys stay on the server. Pasted text is saved with the run and readable by anyone who has its link, which the page says before you start.
 
 ## What is real and what is simulated
 
@@ -104,7 +104,7 @@ npm run eval                          # test set, needs a model key
 EVAL_SET=development npm run eval     # development set
 ```
 
-`npm test` runs 338 tests without a network connection. They cover the simulator, each loss rule, the honest customers, the auditor, provider failures, prompt fencing, rate limits, storage and the interface state. All pass.
+`npm test` runs 343 tests without a network connection. They cover the simulator, each loss rule, the honest customers, the auditor, provider failures, prompt fencing, rate limits, storage and the interface state. All pass.
 
 ## Run it locally
 
@@ -129,18 +129,18 @@ Open http://localhost:3000. With no keys at all it still runs, using the keyword
 
 Anthropic and any OpenAI-compatible endpoint also work; see [`.env.example`](.env.example).
 
-To guard a policy after a run, download the tests and replay them. The command exits with 1 if any trick still works, so it can run in CI.
+To guard a policy after a run, download the tests and replay them. The command exits with 1 if any trick still works, so it can run in CI. Reading a new text is best done with a model key set; without one the keyword reader is used, which understands less.
 
 ```bash
-npm run replay -- loophole-tests.json                  # the fixed rules in the file
-npm run replay -- loophole-tests.json new-policy.txt   # a later version of the text
+npm run replay -- loophole-tests-<run>.json                  # the fixed rules in the file
+npm run replay -- loophole-tests-<run>.json new-policy.txt   # a later version of the text
 ```
 
 ## Bugs we fixed
 
 **Holes marked closed that were not.** An early version replayed only the exact trick it had found. A fix that blocked that trick by accident counted as closed, and a small variation still worked. The Auditor now also replays variants and runs a new search on the fixed rules.
 
-**A fix in the rules that the wording did not say.** The Patcher could change the right rule and write a sentence that never mentioned it, and the replay passed because it used the rule. Now a separate call reads the new clause alone, and the fix is rejected unless that reading contains the change.
+**A fix in the rules that the wording did not say.** The Patcher could change the right rule and write a sentence that never mentioned it, and the replay passed because it used the rule. Now a separate call reads the new clause alone, and the fix is rejected unless that reading contains the change. If that call fails, a tested template is used instead.
 
 **Fixes that gave money away.** The Auditor first checked only that honest customers did not lose anything, so it would accept a fix that raised a referral bonus to $100,000. It now also rejects a fix that leaves them better off than before.
 

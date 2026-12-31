@@ -1,5 +1,5 @@
 import { wrapUntrusted } from "@/llm/untrusted";
-import { MAX_CLAUSE_CHARS } from "@/orchestrator/schemas";
+import { MAX_CLAUSE_CHARS, MAX_PATCHED_CHARS } from "@/orchestrator/schemas";
 
 export type ClauseEdit = { ok: true; text: string } | { ok: false; reason: string };
 
@@ -93,6 +93,6 @@ export function applyClauseEdit(text: string, oldClause: string | null, newClaus
 
 /** Caps and fences untrusted policy text for a prompt, with a line explaining the markers. */
 export function policyBlock(text: string): string {
-  const wrapped = wrapUntrusted(text, { label: "POLICY", random: Math.random });
+  const wrapped = wrapUntrusted(text, { label: "POLICY", random: Math.random, max: MAX_PATCHED_CHARS });
   return `${wrapped.instruction}\n${wrapped.block}`;
 }

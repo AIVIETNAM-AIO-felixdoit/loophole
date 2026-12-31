@@ -14,6 +14,8 @@ import type {
 import { LlmError, type GenerateRequest, type LlmErrorKind, type LlmRole, type StructuredGenerator } from "@/llm/generate";
 
 export const MAX_POLICY_CHARS = 8000;
+/** Fixes add wording, so a patched policy may grow past the input limit. */
+export const MAX_PATCHED_CHARS = 14_000;
 export const MAX_PLAN_ACTIONS = 14;
 export const MAX_PLANS_PER_ATTACKER = 4;
 

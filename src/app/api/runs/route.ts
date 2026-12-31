@@ -95,6 +95,11 @@ export async function POST(request: Request): Promise<Response> {
       try {
         const next = await events.next();
         if (next.done) {
+          // The page was closed: the stream is already cancelled, so only the saved run needs an ending.
+          if (abort.signal.aborted) {
+            await recorder.cancel();
+            return;
+          }
           // Bounded: the recorder stops waiting after 5 s.
           await recorder.close();
           controller.close();

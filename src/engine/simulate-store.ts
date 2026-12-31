@@ -251,6 +251,7 @@ function returnItem(p: StoreParams, s: StoreState, a: Of<"return_item">): Outcom
   if (item.returned) return reject(`${a.itemId} was already returned.`, null);
   const window = p.returnWindowDays.value;
   const age = s.day - order.day;
+  if (window === 0) return reject("The policy accepts no returns.", "returnWindowDays");
   if (window !== null && age > window) {
     return reject(`The return came ${age} days after purchase, past the ${window}-day window.`, "returnWindowDays");
   }

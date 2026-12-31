@@ -19,3 +19,7 @@ export type RunEventBody =
   | { type: "run_failed"; message: string };
 
 export type RunEvent = RunEventBody & { runId: string; seq: number; at: string };
+
+/** Sent as run_failed when the compiler finds nothing it can use. The page shows it as the result. */
+export const NO_RULES_MESSAGE =
+  "No rules could be read from this text. Paste a policy in English that covers returns, discounts, rewards or staff expenses.";

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { outcomeSentence, plural } from "@/components/format";
+import { isUnreadable, outcomeSentence, plural } from "@/components/format";
 import { buildRegressionSuite } from "@/components/sheet-model";
 import type { RunView } from "@/lib/run-state";
 import type { Transport } from "@/lib/use-run";
@@ -36,9 +36,19 @@ export function FinishPanel({ view, transport, onSavedPage }: FinishPanelProps) 
   const [message, setMessage] = useState("");
   const outcome = outcomeSentence(view, transport);
   if (outcome === null) return null;
+  if (isUnreadable(view)) {
+    return (
+      <section aria-labelledby="finish-title" className="border-l-8 border-ink bg-sheet px-5 py-4 sm:px-6">
+        <h2 id="finish-title" className="text-xl font-bold">
+          {outcome}
+        </h2>
+        <p className="mt-1">{view.error}</p>
+      </section>
+    );
+  }
 
   const changed = view.currentText !== view.originalText;
-  const href = view.runId && view.saved ? `/runs/${view.runId}` : null;
+  const href = view.runId && view.saved && (onSavedPage || transport === "finished") ? `/runs/${view.runId}` : null;
 
   const copy = async (text: string, done: string, fallback: string) => {
     try {

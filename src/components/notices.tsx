@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { isUnreadable } from "@/components/format";
 import type { RunView } from "@/lib/run-state";
 import type { Transport } from "@/lib/use-run";
 
@@ -50,7 +51,7 @@ export function Notices({ view, transport, error, onRetry }: NoticesProps) {
         <RetryButton onRetry={onRetry} />
       </Notice>,
     );
-  } else if (view.status === "failed") {
+  } else if (view.status === "failed" && !isUnreadable(view)) {
     items.push(
       <Notice key="failed" title="The check stopped early" alert>
         <p>{view.error ?? "Something went wrong on the server."} Loopholes found before it stopped are still shown.</p>

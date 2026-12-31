@@ -4,7 +4,7 @@ import type { Exploit, InvariantId, ParamName, Patch } from "@/engine/types";
 import { proposePatch, verifyPatch } from "@/orchestrator/agents/patcher";
 import { compileWithKeywords } from "@/orchestrator/fallback-compiler";
 import { SAMPLES } from "@/orchestrator/samples";
-import { MAX_POLICY_CHARS, UnusableOutputError, type GenerateRequest, type ModelClient } from "@/orchestrator/schemas";
+import { MAX_PATCHED_CHARS, MAX_POLICY_CHARS, UnusableOutputError, type GenerateRequest, type ModelClient } from "@/orchestrator/schemas";
 
 const [clothing, electronics] = SAMPLES;
 
@@ -119,17 +119,25 @@ describe("verifyPatch", () => {
     expect(invalidOf(v)).toEqual([]);
   });
 
-  it("rejects a candidate longer than the policy limit", () => {
-    const filler = " Thank you for shopping with us.".repeat(Math.ceil((MAX_POLICY_CHARS - clothing.text.length) / 32));
-    const text = `${clothing.text}${filler}`.slice(0, MAX_POLICY_CHARS - 10).replace(/\s+\S*$/, ".");
-    expect(text.length).toBeLessThanOrEqual(MAX_POLICY_CHARS);
-    const v = verify(text, "store", hole("free_rental", ["returnRequiresUnused"]), {
-      changes: [{ param: "returnRequiresUnused", value: true }],
-      oldClause: null,
-      newClause: "Returned items must be unused and in their original condition, with tags and packaging.",
-    });
+  const fix = {
+    changes: [{ param: "returnRequiresUnused" as const, value: true }],
+    oldClause: null,
+    newClause: "Returned items must be unused and in their original condition, with tags and packaging.",
+  };
+  const padded = (length: number) => {
+    const filler = " Thank you for shopping with us.".repeat(Math.ceil((length - clothing.text.length) / 32));
+    return `${clothing.text}${filler}`.slice(0, length - 10).replace(/\s+\S*$/, ".");
+  };
+
+  it("can still fix a policy that fills the input limit", () => {
+    const v = verify(padded(MAX_POLICY_CHARS), "store", hole("free_rental", ["returnRequiresUnused"]), fix);
+    expect(v.candidate?.text.length).toBeGreaterThan(MAX_POLICY_CHARS);
+  });
+
+  it("rejects a candidate longer than the patched limit", () => {
+    const v = verify(padded(MAX_PATCHED_CHARS), "store", hole("free_rental", ["returnRequiresUnused"]), fix);
     expect(v.candidate).toBeNull();
-    expect(invalidOf(v)[0]?.detail).toContain(String(MAX_POLICY_CHARS));
+    expect(invalidOf(v)[0]?.detail).toContain(String(MAX_PATCHED_CHARS));
   });
 });
 

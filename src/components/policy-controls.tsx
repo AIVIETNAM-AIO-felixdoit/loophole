@@ -92,6 +92,12 @@ export function PolicyControls(props: PolicyControlsProps) {
         </div>
       )}
 
+      {choice === OWN_POLICY && editing && (
+        <p className="text-sm">
+          The text goes to an AI model and is saved with the run. Anyone with the run&apos;s link can read it, so leave out anything confidential.
+        </p>
+      )}
+
       {showHint && (
         <p id={`${baseId}-hint`} className="text-sm">
           {startHint}

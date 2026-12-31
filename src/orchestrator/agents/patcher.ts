@@ -1,4 +1,4 @@
-import { audit, PARAM_LABELS, validateParamValue } from "@/engine";
+import { audit, INVARIANT_LABELS, newHoles, PARAM_LABELS, validateParamValue } from "@/engine";
 import type { AuditFailure, AuditResult, Exploit, ParamChange, ParamName, ParamValue, Patch, PolicyModel } from "@/engine/types";
 import { compileWithKeywords } from "@/orchestrator/fallback-compiler";
 import { compileWithModel } from "@/orchestrator/agents/compiler";
@@ -10,7 +10,7 @@ import {
   getParam,
   isParamOf,
   MAX_CLAUSE_CHARS,
-  MAX_POLICY_CHARS,
+  MAX_PATCHED_CHARS,
   paramNamesFor,
   patcherOutputSchema,
   STORE_PARAM_SPECS,
@@ -159,8 +159,8 @@ export function verifyPatch({ patch, target, original, current, policyText, expl
 
   const edit = applyClauseEdit(policyText, patch.oldClause, patch.newClause);
   if (!edit.ok) return invalid(edit.reason);
-  if (edit.text.length > MAX_POLICY_CHARS) {
-    return invalid(`The patched policy would be ${edit.text.length} characters, over the ${MAX_POLICY_CHARS}-character limit.`);
+  if (edit.text.length > MAX_PATCHED_CHARS) {
+    return invalid(`The patched policy would be ${edit.text.length} characters, over the ${MAX_PATCHED_CHARS}-character limit.`);
   }
 
   // Changes are applied here with the engine's validator, so this does not depend on
@@ -227,6 +227,15 @@ export function verifyPatch({ patch, target, original, current, policyText, expl
   }
 
   const result = audit(original, model, exploits);
+  const opened = result.ok ? newHoles(current, model) : [];
+  if (opened.length > 0) {
+    const failures = opened.map((e): AuditFailure => ({
+      kind: "invalid_patch",
+      subject: e.id,
+      detail: `The fix opens a new hole, "${INVARIANT_LABELS[e.violation.invariant]}": ${e.violation.explanation}`,
+    }));
+    return { audit: { ...result, ok: false, failures }, candidate: null };
+  }
   return { audit: result, candidate: result.ok ? { model, text: edit.text } : null };
 }
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { RunEvent } from "@/orchestrator/events";
+import { NO_RULES_MESSAGE, type RunEvent } from "@/orchestrator/events";
 import { compileWithKeywords } from "@/orchestrator/fallback-compiler";
 import { canTransition } from "@/orchestrator/machine";
 import { createGate, RUN_FAILED_MESSAGE, runPipeline, type RunDeps } from "@/orchestrator/run";
@@ -482,5 +482,15 @@ describe("runPipeline stopping", () => {
     expect(failed[0].message).toBe(RUN_FAILED_MESSAGE);
     expect(JSON.stringify(events)).not.toContain("secretField");
     expect(logged.some((m) => m.includes("secretField"))).toBe(true);
+  });
+});
+
+describe("text without readable rules", () => {
+  it("stops with a plain message instead of proving tricks against silence", async () => {
+    const events = [];
+    const text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.";
+    for await (const e of runPipeline({ runId: "r", kind: "store", policyText: text, attemptsPerYear: 1, deps: { model: null } })) events.push(e);
+    expect(events.at(-1)).toMatchObject({ type: "run_failed", message: NO_RULES_MESSAGE });
+    expect(events.some((e) => e.type === "exploit_proven")).toBe(false);
   });
 });

@@ -1,7 +1,7 @@
 import type { AgentName, InvariantId, Ledger, ParamName, Step } from "@/engine/types";
 import { countExploits, type RunView } from "@/lib/run-state";
 import type { Transport } from "@/lib/use-run";
-import type { Phase } from "@/orchestrator/events";
+import { NO_RULES_MESSAGE, type Phase } from "@/orchestrator/events";
 
 const cents = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
@@ -126,9 +126,13 @@ const PHASE_TEXT: Record<Phase, string> = {
 };
 
 /** One plain closing sentence once the check has ended, such as "Found 5 loopholes and closed all 5." */
+/** The text held no rule the compiler knows, so the check never started. */
+export const isUnreadable = (view: RunView): boolean => view.status === "failed" && view.error === NO_RULES_MESSAGE;
+
 export function outcomeSentence(view: RunView, transport: Transport): string | null {
   const ended = view.status === "done" || view.status === "failed" || transport === "cancelled" || transport === "error";
   if (!ended || view.runId === null) return null;
+  if (isUnreadable(view)) return "This text could not be checked.";
   const tally = countExploits(view);
   const found = view.status === "done" ? (view.found ?? tally.found) : tally.found;
   const closed = view.status === "done" ? (view.closed ?? tally.closed) : tally.closed;
